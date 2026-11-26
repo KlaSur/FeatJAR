@@ -6,4 +6,7 @@
 	<point id="de.featjar.base.env.Binaries">
 		<extension id="de.featjar.analysis.sharpsat.bin.SharpSATBinary" />
 	</point>
+	<point id="de.featjar.analysis.HasSolution">
+		<extension id="de.featjar.analysis.sharpsat.computation.HasSolutionSharpSAT" />
+	</point>
 </extensions>

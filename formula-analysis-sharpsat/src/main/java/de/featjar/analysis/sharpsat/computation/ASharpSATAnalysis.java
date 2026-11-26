@@ -42,6 +42,10 @@ public abstract class ASharpSATAnalysis<T> extends AComputation<T> {
         super(other);
     }
 
+     public ASharpSATAnalysis(ComputeHasSolutionSharpSAT other) {
+        super(other);
+    }
+
     public SharpSATSolver initializeSolver(List<Object> dependencyList) {
         IFormula formula = FORMULA.get(dependencyList);
         Duration timeout = TIMEOUT.get(dependencyList);
