@@ -112,8 +112,6 @@ public class KissatSolver implements ISolver {
             Process process = extension.getProcess(
                     "--sat",
                     "-q",
-                    "-t",
-                    String.valueOf(timeout.toSeconds()),
                     tempFile.getPath().toString());
 
             return process.get().mapResult(this::parseSatisfiable);
