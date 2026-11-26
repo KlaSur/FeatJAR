@@ -136,17 +136,9 @@ public class JavaSMTSolver {
 
                 for (ValueAssignment assignment : prover.getModel()) {
                     solution.put(assignment.getName(), assignment.getValue());
-
-                    // solution.put(
-                    //         javaSMTFormula
-                    //                 .getVariableMap()
-                    //                 .get(assignment.getName())
-                    //                 .orElseThrow(),
-                    //         assignment.getValue());
                 }
 
-                Assignment assignment = new Assignment(solution);
-                return new de.featjar.formula.assignment.ValueAssignment(assignment, javaSMTFormula.getVariableMap());
+                return new de.featjar.formula.assignment.ValueAssignment(new Assignment(solution), javaSMTFormula.getVariableMap());
             } else {
                 return null;
             }
