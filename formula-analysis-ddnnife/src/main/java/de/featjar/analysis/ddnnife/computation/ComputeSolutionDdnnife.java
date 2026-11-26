@@ -24,7 +24,7 @@ import de.featjar.analysis.ddnnife.solver.DdnnifeWrapper;
 import de.featjar.base.computation.IComputation;
 import de.featjar.base.computation.Progress;
 import de.featjar.base.data.Result;
-import de.featjar.formula.assignment.BooleanSolution;
+import de.featjar.formula.assignment.BooleanAssignmentList;
 import java.util.List;
 
 /**
@@ -32,7 +32,7 @@ import java.util.List;
  *
  * @author Sebastian Krieter
  */
-public class ComputeSolutionDdnnife extends ADdnnifeAnalysis<BooleanSolution> {
+public class ComputeSolutionDdnnife extends ADdnnifeAnalysis<BooleanAssignmentList> {
 
     public ComputeSolutionDdnnife(IComputation<DdnnifeWrapper> ddnnifeWrapper) {
         super(ddnnifeWrapper);
@@ -43,7 +43,7 @@ public class ComputeSolutionDdnnife extends ADdnnifeAnalysis<BooleanSolution> {
     }
 
     @Override
-    public Result<BooleanSolution> compute(List<Object> dependencyList, Progress progress) {
+    public Result<BooleanAssignmentList> compute(List<Object> dependencyList, Progress progress) {
         return setup(dependencyList).getSolution();
     }
 }

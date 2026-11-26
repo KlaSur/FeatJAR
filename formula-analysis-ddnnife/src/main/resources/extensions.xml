@@ -12,7 +12,10 @@
 		<extension id="de.featjar.analysis.ddnnife.bin.DdnnifeBinary" />
 		<extension id="de.featjar.analysis.ddnnife.bin.D4Binary" />
 	</point>
+	<point id="de.featjar.analysis.HasSolution">
+		<extension id="de.featjar.analysis.ddnnife.computation.HasSolutionDdnnife" />
+	</point>
 	<point id="de.featjar.analysis.GetSolution">
-		<extension id="de.featjar.analysis.sat4j.computation.SAT4J" />
+		<extension id="de.featjar.analysis.ddnnife.computation.GetSolutionDdnnife" />
 	</point>
 </extensions>

@@ -135,10 +135,14 @@ public class DdnnifeWrapper implements ISolver, AutoCloseable {
         return compute(sb.toString()).map("true"::equalsIgnoreCase);
     }
 
-    public Result<BooleanSolution> getSolution() {
+    public Result<BooleanAssignmentList> getSolution() {
         StringBuilder sb = new StringBuilder("enum l 1");
         writeAssumptions(sb);
-        return compute(sb.toString()).map(this::formatLiterals).map(BooleanSolution::new);
+        return compute(sb.toString())
+            .map(this::formatLiterals)
+            .map(this::splitLiterals)
+            .map(l -> new BooleanAssignmentList(
+            variableMap, l.stream().map(BooleanSolution::new).collect(Collectors.toList())));
     }
 
     public Result<BigInteger> countSolutions() {
