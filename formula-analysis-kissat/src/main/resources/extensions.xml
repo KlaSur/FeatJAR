@@ -12,4 +12,7 @@
 	<point id="de.featjar.analysis.GetSolution">
 		<extension id="de.featjar.analysis.kissat.computation.Kissat" />
 	</point>
+	<point id="de.featjar.analysis.Core">
+		<extension id="de.featjar.analysis.kissat.computation.CoreKissat" />
+	</point>
 </extensions>

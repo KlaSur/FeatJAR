@@ -37,7 +37,7 @@ import java.util.List;
 import java.util.Objects;
 
 public class KissatSolver implements ISolver {
-    protected final BooleanAssignmentList formula;
+    protected BooleanAssignmentList formula;
     protected Duration timeout = Duration.ZERO;
     protected boolean isTimeoutOccurred;
 
@@ -47,6 +47,10 @@ public class KissatSolver implements ISolver {
 
     public BooleanAssignmentList getFormula() {
         return formula;
+    }
+
+     public void setFormula(BooleanAssignmentList formula) {
+        this.formula = formula;
     }
 
     public Duration getTimeout() {
