@@ -24,11 +24,13 @@ package de.featjar.analysis.sat4j.computation;
 import de.featjar.analysis.ICore;
 import de.featjar.base.computation.IComputation;
 import de.featjar.formula.assignment.Assignment;
-import de.featjar.formula.assignment.BooleanAssignmentList;
+import de.featjar.formula.assignment.conversion.ComputeBooleanClauseList;
+import de.featjar.formula.structure.IFormula;
 
 public class CoreSAT4J implements ICore {
-    public IComputation<Assignment> core(IComputation<BooleanAssignmentList> formula) {
-        return formula.map(ComputeCoreSAT4J::new)
+    public IComputation<Assignment> core(IComputation<IFormula> formula) {
+        return formula.map(ComputeBooleanClauseList::new)
+            .map(ComputeCoreSAT4J::new)
             .map(CoreSAT4J.class, "assignment-conversion", list -> list.getVariableMap().toAssignment(list.getFirst()));
     }
 
