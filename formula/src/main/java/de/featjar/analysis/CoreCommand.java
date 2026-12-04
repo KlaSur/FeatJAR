@@ -29,8 +29,6 @@ import de.featjar.base.cli.Options;
 import de.featjar.base.computation.IComputation;
 import de.featjar.base.data.Result;
 import de.featjar.formula.assignment.Assignment;
-import de.featjar.formula.assignment.BooleanAssignmentList;
-import de.featjar.formula.assignment.conversion.ComputeBooleanClauseList;
 import de.featjar.formula.computation.ComputeCNFFormula;
 import de.featjar.formula.computation.ComputeNNFFormula;
 import de.featjar.formula.structure.IFormula;
@@ -49,9 +47,8 @@ public class CoreCommand extends ASolverCommand<Assignment> {
 
     public IComputation<Assignment> newAnalysis(
             OptionParser optionParser, IComputation<IFormula> formula) {
-        IComputation<BooleanAssignmentList> assignmentList = formula.map(ComputeNNFFormula::new)
-                .map(ComputeCNFFormula::new)
-                .map(ComputeBooleanClauseList::new);
+        IComputation<IFormula> assignmentList = formula.map(ComputeNNFFormula::new)
+                .map(ComputeCNFFormula::new);
         return optionParser.get(SOLVER_TYPE).core(assignmentList);
     }
 

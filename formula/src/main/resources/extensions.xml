@@ -38,9 +38,11 @@
 		<extension id="de.featjar.formula.cli.ConvertAssignmentFormatCommand" />
 		<extension id="de.featjar.formula.cli.ConvertFormulaFormatCommand" />
 		<extension id="de.featjar.formula.cli.PrintCommand" />
+		<extension id="de.featjar.analysis.HasSolutionCommand" />
 		<extension id="de.featjar.analysis.GetSolutionCommand" />
 		<extension id="de.featjar.analysis.CoreCommand" />
 	</point>
+	<point id="de.featjar.analysis.HasSolution" priority="10" />
 	<point id="de.featjar.analysis.GetSolution" priority="10" />
 	<point id="de.featjar.analysis.Core" priority="10" />
 </extensions>
