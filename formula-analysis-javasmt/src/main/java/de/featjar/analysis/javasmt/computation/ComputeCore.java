@@ -29,6 +29,7 @@ import de.featjar.base.computation.IComputation;
 import de.featjar.base.computation.Progress;
 import de.featjar.base.data.Result;
 import de.featjar.formula.assignment.Assignment;
+import de.featjar.formula.assignment.ValueAssignment;
 import de.featjar.formula.structure.term.value.Variable;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -43,7 +44,7 @@ import org.sosy_lab.java_smt.api.Formula;
  * @author Sebastian Krieter
  * @author Klara Surmeier
  */
-public class ComputeCore extends AJavaSMTAnalysis<Assignment> {
+public class ComputeCore extends AJavaSMTAnalysis<ValueAssignment> {
     public static final Dependency<VariableNamesList> VARIABLES_OF_INTEREST =
             Dependency.newDependency(VariableNamesList.class);
 
@@ -51,18 +52,19 @@ public class ComputeCore extends AJavaSMTAnalysis<Assignment> {
         super(formula, new ComputeConstant<>(new VariableNamesList()));
     }
 
-    protected ComputeCore(AJavaSMTAnalysis<Assignment> other) {
+    protected ComputeCore(AJavaSMTAnalysis<ValueAssignment> other) {
         super(other);
     }
 
     @Override
-    public Result<Assignment> compute(List<Object> dependencyList, Progress progress) {
+    public Result<ValueAssignment> compute(List<Object> dependencyList, Progress progress) {
         Result<JavaSMTSolver> solverResult = getCompatibleSolver(dependencyList, Solvers.Z3);
         if (solverResult.isEmpty()) {
             return solverResult.nullify();
         }
         JavaSMTSolver solver = solverResult.get();
 
+        JavaSMTFormula formula = FORMULA.get(dependencyList);
         List<String> variablesOfInterest = VARIABLES_OF_INTEREST.get(dependencyList);
         List<VariableReference> variablesToJavaSMT =
                 solver.getSolverFormula().getTranslator().getMappings(variablesOfInterest);
@@ -89,6 +91,7 @@ public class ComputeCore extends AJavaSMTAnalysis<Assignment> {
             }
         }
 
-        return Result.ofNullable(new Assignment(coreVariableRanges));
+        return Result.ofNullable((new de.featjar.formula.assignment.ValueAssignment(
+            new Assignment(coreVariableRanges), formula.getVariableMap())));
     }
 }
