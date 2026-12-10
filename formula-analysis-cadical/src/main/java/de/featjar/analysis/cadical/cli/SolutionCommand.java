@@ -29,6 +29,7 @@ import de.featjar.base.io.format.IFormat;
 import de.featjar.formula.assignment.BooleanAssignmentList;
 import de.featjar.formula.io.BooleanAssignmentListFormats;
 import de.featjar.formula.io.csv.BooleanAssignmentListCSVFormat;
+
 import java.util.Optional;
 
 public class SolutionCommand extends ACadicalAnalysisCommand<BooleanAssignmentList> {

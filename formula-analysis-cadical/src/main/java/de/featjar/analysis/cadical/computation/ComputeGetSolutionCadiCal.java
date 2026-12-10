@@ -20,6 +20,8 @@
  */
 package de.featjar.analysis.cadical.computation;
 
+import de.featjar.base.computation.Computations;
+import de.featjar.base.computation.Dependency;
 import de.featjar.base.computation.IComputation;
 import de.featjar.base.computation.Progress;
 import de.featjar.base.data.Result;
@@ -27,8 +29,10 @@ import de.featjar.formula.assignment.BooleanAssignmentList;
 import java.util.List;
 
 public class ComputeGetSolutionCadiCal extends ACadiCalAnalysis<BooleanAssignmentList> {
+    public static final Dependency<Integer> LIMIT = Dependency.newDependency(Integer.class);
+
     public ComputeGetSolutionCadiCal(IComputation<BooleanAssignmentList> cnfFormula) {
-        super(cnfFormula);
+        super(cnfFormula, Computations.of(Integer.MAX_VALUE));
     }
 
     public ComputeGetSolutionCadiCal(ComputeGetSolutionCadiCal other) {
@@ -37,6 +41,7 @@ public class ComputeGetSolutionCadiCal extends ACadiCalAnalysis<BooleanAssignmen
 
     @Override
     public Result<BooleanAssignmentList> compute(List<Object> dependencyList, Progress progress) {
-        return initializeSolver(dependencyList).getSolution();
+        int limit = LIMIT.get(dependencyList);
+        return initializeSolver(dependencyList).getSolution(limit);
     }
 }

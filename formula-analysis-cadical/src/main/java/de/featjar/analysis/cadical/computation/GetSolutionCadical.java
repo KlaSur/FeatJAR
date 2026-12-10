@@ -21,17 +21,30 @@
 
 package de.featjar.analysis.cadical.computation;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import de.featjar.analysis.IGetSolution;
 import de.featjar.base.computation.IComputation;
+import de.featjar.base.data.Result;
 import de.featjar.formula.assignment.Assignment;
+import de.featjar.formula.assignment.BooleanAssignment;
 import de.featjar.formula.assignment.conversion.ComputeBooleanClauseList;
 import de.featjar.formula.structure.IFormula;
 
 public class GetSolutionCadical implements IGetSolution {
-    public IComputation<Assignment> getSolution(IComputation<IFormula> formula) {
+    public IComputation<List<Assignment>> getSolution(IComputation<IFormula> formula, int limit) {
+        List<Assignment> solutionList = new ArrayList<>();
         return formula.map(ComputeBooleanClauseList::new)
             .map(ComputeGetSolutionCadiCal::new)
-            .map(GetSolutionCadical.class, "assignment-conversion", list -> list.getVariableMap().toAssignment(list.getFirst()));
+            .set(ComputeGetSolutionCadiCal.LIMIT, limit)
+            .map(GetSolutionCadical.class, "assignment-conversion", list -> {
+                    for (BooleanAssignment assignment : list) {
+                        solutionList.add(list.getVariableMap().toAssignment(assignment).get());
+                    }
+                    return Result.of(solutionList);
+                }
+            );
     }
 
     public String getName() {

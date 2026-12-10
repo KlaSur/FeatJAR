@@ -30,6 +30,7 @@ import de.featjar.base.data.Void;
 import de.featjar.base.env.Process;
 import de.featjar.base.env.TempFile;
 import de.featjar.base.io.IO;
+import de.featjar.base.log.Log.Verbosity;
 import de.featjar.formula.assignment.BooleanAssignment;
 import de.featjar.formula.assignment.BooleanAssignmentGroups;
 import de.featjar.formula.assignment.BooleanAssignmentList;
@@ -68,7 +69,7 @@ public class CadiCalSolver implements ISolver {
         return isTimeoutOccurred;
     }
 
-    public Result<BooleanAssignmentList> getSolution() {
+    public Result<BooleanAssignmentList> getSolution(int limit) {
         isTimeoutOccurred = false;
         CadiCalBinary extension = FeatJAR.extension(CadiCalBinary.class);
         try (TempFile tempFile = new TempFile("cadiCalInput", ".dimacs")) {
@@ -76,21 +77,30 @@ public class CadiCalSolver implements ISolver {
                     new BooleanAssignmentGroups(formula),
                     tempFile.getPath(),
                     new BooleanAssignmentGroupsDimacsFormat());
-            Process process = extension.getProcess(
+            
+            List<BooleanAssignment> solutionList = new ArrayList<>();
+            while (solutionList.size() < limit) {
+                Process process = extension.getProcess(
                     "--sat",
                     "-q",
                     "-t",
                     String.valueOf(timeout.toSeconds()),
                     tempFile.getPath().toString());
 
-            return process.get().map(this::parseSolution);
+                    BooleanAssignment solution = (process.get().map(this::parseSolution)).orElseLog(Verbosity.WARNING);
+                    if (solution != null) {
+                        solutionList.add(solution);
+                    }
+            }
+
+            return Result.of(new BooleanAssignmentList(formula.getVariableMap(), solutionList));
         } catch (Exception e) {
             FeatJAR.log().error(e);
             return Result.empty(e);
         }
     }
 
-    private BooleanAssignmentList parseSolution(List<String> lines) {
+    private BooleanAssignment parseSolution(List<String> lines) {
         if (lines.isEmpty()) {
             throw new RuntimeException("Not output from solver");
         }
@@ -106,7 +116,7 @@ public class CadiCalSolver implements ISolver {
                         .flatMapToInt(s -> Arrays.stream(s).skip(1).mapToInt(Integer::parseInt))
                         .filter(v -> v != 0)
                         .toArray());
-                return new BooleanAssignmentList(formula.getVariableMap(), solution);
+                return solution;
             case "c UNKNOWN":
                 isTimeoutOccurred = true;
                 return null;
