@@ -28,6 +28,7 @@ import de.featjar.base.computation.Progress;
 import de.featjar.base.data.Result;
 import de.featjar.base.data.combination.CombinationStream;
 import de.featjar.formula.assignment.ValueAssignment;
+import de.featjar.formula.assignment.ValueAssignmentList;
 import de.featjar.formula.structure.IExpression;
 import de.featjar.formula.structure.connective.Not;
 import de.featjar.formula.structure.predicate.Equals;
@@ -103,12 +104,12 @@ public class ComputeAtomicSet extends AJavaSMTAnalysis<List<List<Variable>>> {
 
             solver.setFormula(formulaAndNotEquals);
 
-            Result<ValueAssignment> findSolution = solver.findSolution();
+            Result<ValueAssignmentList> findSolution = solver.findSolution(1);
             if (findSolution.isEmpty()) {
                 List<Variable> atomicSet = Arrays.asList(a, b);
                 atomicSets.add(atomicSet);
             } else {
-                solutions.add(findSolution.get());
+                solutions.add(findSolution.get().getAll().get(0));
             }
 
             solver.setFormula(javaSMTFormula);

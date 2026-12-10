@@ -127,21 +127,31 @@ public class JavaSMTSolver {
         }
     }
 
-    public de.featjar.formula.assignment.ValueAssignment getSolution() {
+    public de.featjar.formula.assignment.ValueAssignmentList getSolution(int limit) {
         try (ProverEnvironment prover =
                 javaSMTFormula.getContext().newProverEnvironment(ProverOptions.GENERATE_MODELS)) {
+            de.featjar.formula.assignment.ValueAssignmentList solutionList = 
+                new de.featjar.formula.assignment.ValueAssignmentList(javaSMTFormula.getVariableMap());
             prover.addConstraint(formula);
-            if (!prover.isUnsat()) {
-                final LinkedHashMap<String, Object> solution = new LinkedHashMap<>();
 
-                for (ValueAssignment assignment : prover.getModel()) {
-                    solution.put(assignment.getName(), assignment.getValue());
+            while (solutionList.size() < limit) {
+                if (!prover.isUnsat()) {
+                    final LinkedHashMap<String, Object> solution = new LinkedHashMap<>();
+
+                    for (ValueAssignment assignment : prover.getModel()) {
+                        solution.put(assignment.getName(), assignment.getValue());
+                    }
+
+                    de.featjar.formula.assignment.ValueAssignment newAssignment = 
+                        new de.featjar.formula.assignment.ValueAssignment(new Assignment(solution), javaSMTFormula.getVariableMap());
+                    solutionList.add(newAssignment);
                 }
-
-                return new de.featjar.formula.assignment.ValueAssignment(new Assignment(solution), javaSMTFormula.getVariableMap());
-            } else {
-                return null;
+                // } else {
+                //     return null;
+                // }
             }
+
+            return solutionList;
         } catch (final SolverException e) {
             return null;
         } catch (final InterruptedException e) {
@@ -149,8 +159,8 @@ public class JavaSMTSolver {
         }
     }
 
-    public Result<de.featjar.formula.assignment.ValueAssignment> findSolution() {
-        return Result.ofNullable(getSolution());
+    public Result<de.featjar.formula.assignment.ValueAssignmentList> findSolution(int limit) {
+        return Result.ofNullable(getSolution(limit));
     }
 
     public Rational minimize(Formula term) {

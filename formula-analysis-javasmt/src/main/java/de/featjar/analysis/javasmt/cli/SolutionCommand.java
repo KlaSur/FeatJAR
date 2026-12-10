@@ -26,12 +26,13 @@ import de.featjar.base.cli.OptionParser;
 import de.featjar.base.computation.IComputation;
 import de.featjar.base.io.format.IFormat;
 import de.featjar.formula.assignment.ValueAssignment;
+import de.featjar.formula.assignment.ValueAssignmentList;
 import de.featjar.formula.io.textual.ValueAssignmentFormat;
 import de.featjar.formula.structure.IFormula;
 import java.util.Optional;
 import org.sosy_lab.java_smt.SolverContextFactory.Solvers;
 
-public class SolutionCommand extends AJavasmtAnalysisCommand<ValueAssignment> {
+public class SolutionCommand extends AJavasmtAnalysisCommand<ValueAssignmentList> {
 
     @Override
     public Optional<String> getDescription() {
@@ -39,17 +40,18 @@ public class SolutionCommand extends AJavasmtAnalysisCommand<ValueAssignment> {
     }
 
     @Override
-    public IComputation<ValueAssignment> newAnalysis(
+    public IComputation<ValueAssignmentList> newAnalysis(
             OptionParser optionParser, IComputation<? extends IFormula> formula) {
         return formula.map(ComputeJavaSMTFormula::new)
                 .set(ComputeJavaSMTFormula.SOLVER, Solvers.Z3)
+                .set(ComputeSolution.LIMIT, 1)
                 .map(ComputeSolution::new);
     }
 
-    @Override
-    protected IFormat<ValueAssignment> getOuputFormat(OptionParser optionParser) {
-        return new ValueAssignmentFormat();
-    }
+    //@Override
+    //protected IFormat<ValueAssignment> getOuputFormat(OptionParser optionParser) {
+    //    return new ValueAssignmentFormat();
+    //}
 
     @Override
     public Optional<String> getShortName() {

@@ -27,6 +27,7 @@ import de.featjar.base.computation.IComputation;
 import de.featjar.base.computation.Progress;
 import de.featjar.base.data.Result;
 import de.featjar.formula.assignment.ValueAssignment;
+import de.featjar.formula.assignment.ValueAssignmentList;
 import de.featjar.formula.structure.IExpression;
 import de.featjar.formula.structure.connective.And;
 import de.featjar.formula.structure.connective.Reference;
@@ -91,7 +92,7 @@ public class ComputeRedundantClauses extends AJavaSMTAnalysis<List<IExpression>>
                     // set the list of clauses to the new solver formula and solve
                     BooleanFormula currentFormula = translator.createAnd(SMTClausesToTest);
                     solver.setFormula(currentFormula);
-                    Result<ValueAssignment> findSolution = solver.findSolution();
+                    Result<ValueAssignmentList> findSolution = solver.findSolution(1);
                     if (findSolution.isPresent()) {
                         // restore SMTClausesToTest
                         SMTClausesToTest.set(i, currentClause);

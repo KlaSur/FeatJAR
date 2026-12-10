@@ -21,11 +21,13 @@
 package de.featjar.analysis.javasmt.computation;
 
 import de.featjar.analysis.javasmt.solver.JavaSMTFormula;
-import de.featjar.analysis.javasmt.solver.JavaSMTSolver;
+import de.featjar.base.computation.Computations;
+import de.featjar.base.computation.Dependency;
 import de.featjar.base.computation.IComputation;
 import de.featjar.base.computation.Progress;
 import de.featjar.base.data.Result;
-import de.featjar.formula.assignment.ValueAssignment;
+import de.featjar.formula.assignment.ValueAssignmentList;
+
 import java.util.List;
 import org.sosy_lab.java_smt.SolverContextFactory.Solvers;
 
@@ -34,10 +36,11 @@ import org.sosy_lab.java_smt.SolverContextFactory.Solvers;
  *
  * @author Sebastian Krieter
  */
-public class ComputeSolution extends AJavaSMTAnalysis<ValueAssignment> {
+public class ComputeSolution extends AJavaSMTAnalysis<ValueAssignmentList> {
+     public static final Dependency<Integer> LIMIT = Dependency.newDependency(Integer.class);
 
     public ComputeSolution(IComputation<? extends JavaSMTFormula> formula) {
-        super(formula);
+        super(formula, Computations.of(Integer.MAX_VALUE));
     }
 
     protected ComputeSolution(ComputeSolution other) {
@@ -45,8 +48,9 @@ public class ComputeSolution extends AJavaSMTAnalysis<ValueAssignment> {
     }
 
     @Override
-    public Result<ValueAssignment> compute(List<Object> dependencyList, Progress progress) {
+    public Result<ValueAssignmentList> compute(List<Object> dependencyList, Progress progress) {
+        int limit = LIMIT.get(dependencyList);
         return getCompatibleSolver(dependencyList, Solvers.Z3, Solvers.SMTINTERPOL, Solvers.PRINCESS, Solvers.MATHSAT5)
-                .mapResult(JavaSMTSolver::findSolution);
+                .mapResult(solver -> solver.findSolution(limit));
     }
 }

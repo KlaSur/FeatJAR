@@ -27,6 +27,7 @@ import de.featjar.base.computation.IComputation;
 import de.featjar.base.computation.Progress;
 import de.featjar.base.data.Result;
 import de.featjar.formula.assignment.ValueAssignment;
+import de.featjar.formula.assignment.ValueAssignmentList;
 import de.featjar.formula.structure.IExpression;
 import de.featjar.formula.structure.IFormula;
 import de.featjar.formula.structure.connective.And;
@@ -108,7 +109,7 @@ public class ComputeRedundantClausesIncrementally extends AJavaSMTAnalysis<List<
                     solver.setFormula(currentFormula);
 
                     // 4. solve:
-                    Result<ValueAssignment> findSolution = solver.findSolution();
+                    Result<de.featjar.formula.assignment.ValueAssignmentList> findSolution = solver.findSolution(1);
                     // true: add unnegated clause to current formula and set the combination of both as the new formula
                     if (findSolution.isPresent()) {
                         // add clause to the original list and create an And
