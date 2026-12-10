@@ -21,6 +21,7 @@
 
 package de.featjar.analysis;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -34,11 +35,11 @@ import de.featjar.formula.computation.ComputeNNFFormula;
 import de.featjar.formula.structure.IFormula;
 import de.featjar.base.data.Result;
 
-public class GetSolutionCommand extends ASolverCommand<Assignment> {
+public class GetSolutionCommand extends ASolverCommand<List<Assignment>> {
     /**
      * Option for specifying the solver.
      */
-   public static final Option<IGetSolution> SOLVER_TYPE = Options.newChoiceOption(
+    public static final Option<IGetSolution> SOLVER_TYPE = Options.newChoiceOption(
             "solver-type", name -> Result.ofOptional(
             GetSolution.getInstance().getSolverByName(name)),
             GetSolution.getInstance().getExtensions().stream()
@@ -46,10 +47,18 @@ public class GetSolutionCommand extends ASolverCommand<Assignment> {
                                .collect(Collectors.toList()))
         .setDescription("Type of the solver");
 
-    public IComputation<Assignment> newAnalysis(
+    /**
+     * Option for setting a limit for the solver.
+     */
+    public static final Option<Integer> LIMIT_OPTION = Options.newOption("limit", Options.IntegerParser) //
+            .setDescription("Maximum number of configurations to be generated.") //
+            .setDefaultArgument("1");
+
+    public IComputation<List<Assignment>> newAnalysis(
             OptionParser optionParser, IComputation<IFormula> formula) {
+        int limit = optionParser.get(LIMIT_OPTION);
         return optionParser.get(SOLVER_TYPE).getSolution(formula.map(ComputeNNFFormula::new)
-                .map(ComputeCNFFormula::new));
+                .map(ComputeCNFFormula::new), limit);
     }
 
     @Override
