@@ -10,7 +10,7 @@
 		<extension id="de.featjar.analysis.kissat.computation.HasSolutionKissat" />
 	</point>
 	<point id="de.featjar.analysis.GetSolution">
-		<extension id="de.featjar.analysis.kissat.computation.Kissat" />
+		<extension id="de.featjar.analysis.kissat.computation.GetSolutionKissat" />
 	</point>
 	<point id="de.featjar.analysis.Core">
 		<extension id="de.featjar.analysis.kissat.computation.CoreKissat" />

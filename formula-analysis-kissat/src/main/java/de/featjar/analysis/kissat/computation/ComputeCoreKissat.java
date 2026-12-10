@@ -54,14 +54,23 @@ public class ComputeCoreKissat extends AKissatAnalysis<BooleanAssignmentList> {
         VariableMap variableMap = solver.getFormula().getVariableMap();
         int variableCount = variableMap.size();
 
-        Result<Boolean> hasSolution = solver.hasSolution();
-        if (hasSolution.isEmpty()) {
-            return hasSolution.nullify();
-        } else if (hasSolution.valueEquals(Boolean.FALSE)) {
-            return Result.of(new BooleanAssignmentList(variableMap));
-        }
+        Result<BooleanAssignmentList> firstSolution = solver.getSolution(1);
+        if (firstSolution.isEmpty()) {
+            if (!firstSolution.hasProblems() && !solver.isTimeoutOccurred() ) {
+                return Result.of(new BooleanAssignmentList(variableMap));
+            } else {
+                return firstSolution.nullify();
+            }
+        }        
 
-        int[] originalAssignment = solver.getSolution().get().getFirst().get();
+        // Result<Boolean> hasSolution = solver.hasSolution();
+        // if (hasSolution.isEmpty()) {
+        //     return hasSolution.nullify();
+        // } else if (hasSolution.valueEquals(Boolean.FALSE)) {
+        //     return Result.of(new BooleanAssignmentList(variableMap));
+        // }
+
+        int[] originalAssignment = firstSolution.get().getFirst().get();
         int[] potentialCore = Arrays.copyOf(originalAssignment, variableCount);
 
          if (!variablesOfInterest.isEmpty()) {
@@ -75,15 +84,16 @@ public class ComputeCoreKissat extends AKissatAnalysis<BooleanAssignmentList> {
             final int l = potentialCore[i];
             if (l != 0) {
                 solver.getFormula().getAll().add(new BooleanAssignment(-l));
-                Result<BooleanAssignmentList> newSolution = solver.getSolution();
-                if (!solver.isTimeoutOccurred() && newSolution.isEmpty()) {
-                    solver.getFormula().remove();
-                    solver.getFormula().add(new BooleanAssignment(l));
-                    core = core.addAll(l);
+                Result<BooleanAssignmentList> newSolution = solver.getSolution(1);
+                solver.getFormula().remove();
+                if (newSolution.isEmpty()) {
+                    if (!newSolution.hasProblems() && !solver.isTimeoutOccurred() ) {
+                        solver.getFormula().add(new BooleanAssignment(l));
+                        core = core.addAll(l);      
+                    }
                 } else {
-                    solver.getFormula().remove();
                     BooleanSolution.removeConflictsInplace(potentialCore, newSolution.get().getFirst().get());
-                }
+               }
             }
         }
 

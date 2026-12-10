@@ -28,10 +28,13 @@ import de.featjar.base.data.Result;
 import de.featjar.base.env.Process;
 import de.featjar.base.env.TempFile;
 import de.featjar.base.io.IO;
+import de.featjar.base.log.Log.Verbosity;
+import de.featjar.formula.assignment.BooleanAssignment;
 import de.featjar.formula.assignment.BooleanAssignmentList;
 import de.featjar.formula.assignment.BooleanSolution;
 import de.featjar.formula.io.dimacs.BooleanAssignmentListDimacsFormat;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
@@ -67,21 +70,37 @@ public class KissatSolver implements ISolver {
         return isTimeoutOccurred;
     }
 
-    public Result<BooleanAssignmentList> getSolution() {
+    public Result<BooleanAssignmentList> getSolution(int limit) {
         isTimeoutOccurred = false;
         KissatBinary extension = FeatJAR.extension(KissatBinary.class);
         try (TempFile tempFile = new TempFile("kissatInput", ".dimacs")) {
             IO.save(formula, tempFile.getPath(), new BooleanAssignmentListDimacsFormat());
-            Process process = extension.getProcess("-q", tempFile.getPath().toString());
 
-            return process.get().map(this::parseSolution);
+            List<BooleanAssignment> solutionList = new ArrayList<>();
+            while (solutionList.size() < limit) {
+                Process process = extension.getProcess("-q", tempFile.getPath().toString());
+
+                // Process process = extension.getProcess(
+                //     "--sat",
+                //     "-q",
+                //     "-t",
+                //     String.valueOf(timeout.toSeconds()),
+                //     tempFile.getPath().toString());
+
+                BooleanAssignment solution = (process.get().map(this::parseSolution)).orElseLog(Verbosity.WARNING);
+                if (solution != null) {
+                    solutionList.add(solution);
+                }
+            }
+
+            return Result.of(new BooleanAssignmentList(formula.getVariableMap(), solutionList));
         } catch (Exception e) {
             FeatJAR.log().error(e);
             return Result.empty(e);
         }
     }
 
-    private BooleanAssignmentList parseSolution(List<String> lines) {
+    private BooleanAssignment parseSolution(List<String> lines) {
         if (lines.isEmpty()) {
             throw new RuntimeException("Not output from solver");
         }
@@ -97,7 +116,7 @@ public class KissatSolver implements ISolver {
                         .flatMapToInt(s -> Arrays.stream(s).skip(1).mapToInt(Integer::parseInt))
                         .filter(v -> v != 0)
                         .toArray());
-                return new BooleanAssignmentList(formula.getVariableMap(), solution);
+                return solution;
             case "c UNKNOWN":
                 isTimeoutOccurred = true;
                 return null;
