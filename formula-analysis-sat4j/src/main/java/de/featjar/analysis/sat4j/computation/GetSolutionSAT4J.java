@@ -21,17 +21,29 @@
 
 package de.featjar.analysis.sat4j.computation;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import de.featjar.analysis.IGetSolution;
 import de.featjar.base.computation.IComputation;
+import de.featjar.base.data.Result;
 import de.featjar.formula.assignment.Assignment;
+import de.featjar.formula.assignment.BooleanAssignment;
 import de.featjar.formula.assignment.conversion.ComputeBooleanClauseList;
 import de.featjar.formula.structure.IFormula;
 
 public class GetSolutionSAT4J implements IGetSolution {
-    public IComputation<Assignment> getSolution(IComputation<IFormula> formula) {
+    public IComputation<List<Assignment>> getSolution(IComputation<IFormula> formula, int limit) {
         return formula.map(ComputeBooleanClauseList::new)
-            .map(ComputeSolutionSAT4J::new)
-            .map(GetSolutionSAT4J.class, "assignment-conversion", list -> list.getVariableMap().toAssignment(list.getFirst()));
+            .map(ComputeSolutionsSAT4J::new)
+            .set(ComputeSolutionsSAT4J.LIMIT, limit)
+            .map(GetSolutionSAT4J.class, "assignment-conversion", list -> {
+                List<Assignment> solutionList = new ArrayList<>();
+                for (BooleanAssignment booleanAssignment : list) {
+                    solutionList.add(list.getVariableMap().toAssignment(booleanAssignment).get());
+                }
+                return Result.of(solutionList);
+            });
     }
 
     public String getName() {
