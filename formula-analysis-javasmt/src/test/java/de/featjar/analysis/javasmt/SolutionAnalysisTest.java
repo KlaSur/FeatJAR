@@ -32,6 +32,7 @@ import de.featjar.base.data.Problem;
 import de.featjar.base.data.Result;
 import de.featjar.formula.VariableMap;
 import de.featjar.formula.assignment.ValueAssignment;
+import de.featjar.formula.assignment.ValueAssignmentList;
 import de.featjar.formula.structure.Expressions;
 import de.featjar.formula.structure.IFormula;
 import de.featjar.formula.structure.connective.And;
@@ -80,10 +81,10 @@ public class SolutionAnalysisTest {
         VariableMap variableMap = javaSMTFormula.getVariableMap();
 
         // get a satisfying assignment
-        final Result<ValueAssignment> valueAssignmentResult =
-                Computations.of(javaSMTFormula).map(ComputeSolution::new).computeResult();
+        final Result<ValueAssignmentList> valueAssignmentResult =
+                Computations.of(javaSMTFormula).map(ComputeSolution::new).set(ComputeSolution.LIMIT, 1).computeResult();
         assertTrue(valueAssignmentResult.isPresent(), () -> Problem.printProblems(valueAssignmentResult.getProblems()));
-        ValueAssignment valueAssignment = valueAssignmentResult.get();
+        ValueAssignment valueAssignment = valueAssignmentResult.get().getAll().get(0);
 
         // use variableMap for evaluation of formula with the assignment
         boolean satisfiesFormula =

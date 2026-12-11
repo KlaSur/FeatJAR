@@ -32,6 +32,7 @@ import de.featjar.analysis.sat4j.computation.ComputeSolutionSAT4J;
 import de.featjar.base.FeatJAR;
 import de.featjar.base.computation.Computations;
 import de.featjar.base.computation.ComputePresence;
+import de.featjar.formula.assignment.BooleanAssignmentList;
 import de.featjar.formula.assignment.BooleanSolution;
 import de.featjar.formula.assignment.conversion.ComputeBooleanClauseList;
 import de.featjar.formula.computation.ComputeCNFFormula;
@@ -60,7 +61,7 @@ public class ComputeSolutionTest extends Common {
                 .set(ComputeCNFFormula.IS_PLAISTED_GREENBAUM, Boolean.TRUE)
                 .map(ComputeBooleanClauseList::new)
                 .map(ComputeSolutionSAT4J::new)
-                .map(ComputePresence<BooleanSolution>::new)
+                .map(ComputePresence<BooleanAssignmentList>::new)
                 .compute();
     }
 

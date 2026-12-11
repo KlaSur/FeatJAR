@@ -47,7 +47,7 @@ public class Sat4JAnalysesTest extends AnalysisTest {
                 .map(ComputeCNFFormula::new)
                 .map(ComputeBooleanClauseList::new);
 
-        BooleanSolution solution = await(cnf.map(ComputeSolutionSAT4J::new));
+        BooleanAssignmentList solution = await(cnf.map(ComputeSolutionSAT4J::new));
         BooleanAssignmentList core = await(cnf.map(ComputeCoreSAT4J::new));
         BooleanAssignmentList atomicSets = await(cnf.map(ComputeAtomicSetsSAT4J::new));
         assertNotNull(solution);

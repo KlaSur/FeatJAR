@@ -30,18 +30,21 @@ import de.featjar.base.FeatJAR;
 import de.featjar.base.computation.Computations;
 import de.featjar.base.data.Problem;
 import de.featjar.base.data.Result;
+import de.featjar.formula.assignment.ValueAssignment;
 import de.featjar.formula.structure.connective.And;
 import de.featjar.formula.structure.predicate.GreaterEqual;
 import de.featjar.formula.structure.predicate.LessEqual;
 import de.featjar.formula.structure.term.value.Constant;
 import de.featjar.formula.structure.term.value.Variable;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.sosy_lab.common.rationals.Rational;
 import org.sosy_lab.java_smt.SolverContextFactory.Solvers;
+
 
 public class ComputeCoreTest {
 
@@ -64,13 +67,14 @@ public class ComputeCoreTest {
         final LessEqual lessEqualA = new LessEqual(a, constant3);
         final And formula = new And(greaterEqualA, lessEqualA);
 
-        Map<Variable, Object> solutionCoreRanges = new HashMap<>();
-        solutionCoreRanges.put(a, Rational.ofString("3"));
+        LinkedHashMap<Integer, Object> solutionCoreRanges = new LinkedHashMap<>();
+        solutionCoreRanges.put(1, Rational.ofString("3"));
+        ValueAssignment solution = new ValueAssignment(solutionCoreRanges);
 
         VariableNamesList variablesOfInterest = new VariableNamesList();
         variablesOfInterest.add("a");
 
-        final Result<Map<Variable, Object>> result = Computations.of(formula)
+        final Result<ValueAssignment> result = Computations.of(formula)
                 .map(ComputeJavaSMTFormula::new)
                 .set(ComputeJavaSMTFormula.SOLVER, Solvers.Z3)
                 .map(ComputeCore::new)
@@ -78,6 +82,6 @@ public class ComputeCoreTest {
                 .computeResult();
 
         assertTrue(result.isPresent(), () -> Problem.printProblems(result.getProblems()));
-        assertEquals(solutionCoreRanges, result.get());
+        assertEquals(solution, result.get());
     }
 }

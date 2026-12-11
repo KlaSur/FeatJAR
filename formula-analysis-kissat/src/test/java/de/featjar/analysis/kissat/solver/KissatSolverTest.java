@@ -27,6 +27,8 @@ import de.featjar.analysis.kissat.computation.ComputeGetSolutionKissat;
 import de.featjar.base.FeatJAR;
 import de.featjar.base.computation.Computations;
 import de.featjar.base.data.Result;
+import de.featjar.formula.assignment.BooleanAssignment;
+import de.featjar.formula.assignment.BooleanAssignmentList;
 import de.featjar.formula.assignment.BooleanSolution;
 import de.featjar.formula.assignment.conversion.ComputeBooleanClauseList;
 import de.featjar.formula.structure.Expressions;
@@ -75,9 +77,10 @@ public class KissatSolverTest extends Common {
 
     private void checkSolution(final IFormula formula) {
         IFormula cnf = formula.toCNF().orElseThrow();
-        final Result<BooleanSolution> result = Computations.of(cnf)
+        final Result<BooleanAssignmentList> result = Computations.of(cnf)
                 .map(ComputeBooleanClauseList::new)
                 .map(ComputeGetSolutionKissat::new)
+                .set(ComputeGetSolutionKissat.LIMIT, 1)
                 .computeResult();
         assertTrue(result.isPresent(), result::printProblems);
     }
