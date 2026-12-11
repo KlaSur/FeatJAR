@@ -18,7 +18,7 @@
  *
  * See <https://github.com/FeatureIDE/FeatJAR-formula-analysis-javasmt> for further information.
  */
-package de.featjar.analysis.javasmt.computation;
+package de.featjar.analysis.javasmt.cli;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,10 +26,11 @@ import java.util.List;
 import org.sosy_lab.java_smt.SolverContextFactory.Solvers;
 
 import de.featjar.analysis.IGetSolution;
+import de.featjar.analysis.javasmt.computation.ComputeJavaSMTFormula;
+import de.featjar.analysis.javasmt.computation.ComputeSolution;
 import de.featjar.base.computation.IComputation;
 import de.featjar.base.data.Result;
 import de.featjar.formula.assignment.Assignment;
-import de.featjar.formula.assignment.BooleanAssignment;
 import de.featjar.formula.assignment.ValueAssignment;
 import de.featjar.formula.structure.IFormula;
 

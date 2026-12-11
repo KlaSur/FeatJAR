@@ -18,11 +18,13 @@
  *
  * See <https://github.com/FeatureIDE/FeatJAR-formula-analysis-javasmt> for further information.
  */
-package de.featjar.analysis.javasmt.computation;
+package de.featjar.analysis.javasmt.cli;
 
 import org.sosy_lab.java_smt.SolverContextFactory.Solvers;
 
 import de.featjar.analysis.ICore;
+import de.featjar.analysis.javasmt.computation.ComputeCore;
+import de.featjar.analysis.javasmt.computation.ComputeJavaSMTFormula;
 import de.featjar.base.computation.IComputation;
 import de.featjar.formula.assignment.Assignment;
 import de.featjar.formula.structure.IFormula;

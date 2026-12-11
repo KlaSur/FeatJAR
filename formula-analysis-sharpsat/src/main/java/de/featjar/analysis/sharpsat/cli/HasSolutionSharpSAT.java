@@ -19,9 +19,10 @@
  * See <https://github.com/FeatureIDE/FeatJAR-formula-analysis-sharpsat> for further information.
  */
 
-package de.featjar.analysis.sharpsat.computation;
+package de.featjar.analysis.sharpsat.cli;
 
 import de.featjar.analysis.IHasSolution;
+import de.featjar.analysis.sharpsat.computation.ComputeHasSolutionSharpSAT;
 import de.featjar.base.computation.IComputation;
 import de.featjar.formula.structure.IFormula;
 

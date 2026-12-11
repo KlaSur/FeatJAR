@@ -19,12 +19,13 @@
  * See <https://github.com/FeatureIDE/FeatJAR-formula-analysis-sat4j> for further information.
  */
 
-package de.featjar.analysis.sat4j.computation;
+package de.featjar.analysis.sat4j.cli;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import de.featjar.analysis.IGetSolution;
+import de.featjar.analysis.sat4j.computation.ComputeSolutionsSAT4J;
 import de.featjar.base.computation.IComputation;
 import de.featjar.base.data.Result;
 import de.featjar.formula.assignment.Assignment;

@@ -1,37 +1,39 @@
 /*
  * Copyright (C) 2026 FeatJAR-Development-Team
  *
- * This file is part of FeatJAR-formula-analysis-javasmt.
+ * This file is part of FeatJAR-formula-analysis-sat4j.
  *
- * formula-analysis-javasmt is free software: you can redistribute it and/or modify it
+ * formula-analysis-sat4j is free software: you can redistribute it and/or modify it
  * under the terms of the GNU Lesser General Public License as published by
  * the Free Software Foundation, either version 3.0 of the License,
  * or (at your option) any later version.
  *
- * formula-analysis-javasmt is distributed in the hope that it will be useful,
+ * formula-analysis-sat4j is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  * See the GNU Lesser General Public License for more details.
  *
  * You should have received a copy of the GNU Lesser General Public License
- * along with formula-analysis-javasmt. If not, see <https://www.gnu.org/licenses/>.
+ * along with formula-analysis-sat4j. If not, see <https://www.gnu.org/licenses/>.
  *
- * See <https://github.com/FeatureIDE/FeatJAR-formula-analysis-javasmt> for further information.
+ * See <https://github.com/FeatureIDE/FeatJAR-formula-analysis-sat4j> for further information.
  */
 
-package de.featjar.analysis.javasmt.computation;
+package de.featjar.analysis.sat4j.cli;
 
 import de.featjar.analysis.IHasSolution;
+import de.featjar.analysis.sat4j.computation.ComputeSatisfiableSAT4J;
 import de.featjar.base.computation.IComputation;
+import de.featjar.formula.assignment.conversion.ComputeBooleanClauseList;
 import de.featjar.formula.structure.IFormula;
 
-public class HasSolutionJavaSMT implements IHasSolution {
+public class HasSolutionSAT4J implements IHasSolution {
     public IComputation<Boolean> hasSolution(IComputation<IFormula> formula) {
-        return formula.map(ComputeJavaSMTFormula::new)
-            .map(ComputeSatisfiability::new);
+        return formula.map(ComputeBooleanClauseList::new)
+            .map(ComputeSatisfiableSAT4J::new);
     }
 
     public String getName() {
-        return "JavaSMT";
+        return "SAT4J";
     }
 }

@@ -19,17 +19,33 @@
  * See <https://github.com/FeatureIDE/FeatJAR-formula-analysis-cadical> for further information.
  */
 
-package de.featjar.analysis.cadical.computation;
+package de.featjar.analysis.cadical.cli;
 
-import de.featjar.analysis.IHasSolution;
+import java.util.ArrayList;
+import java.util.List;
+
+import de.featjar.analysis.IGetSolution;
+import de.featjar.analysis.cadical.computation.ComputeGetSolutionCadiCal;
 import de.featjar.base.computation.IComputation;
+import de.featjar.base.data.Result;
+import de.featjar.formula.assignment.Assignment;
+import de.featjar.formula.assignment.BooleanAssignment;
 import de.featjar.formula.assignment.conversion.ComputeBooleanClauseList;
 import de.featjar.formula.structure.IFormula;
 
-public class HasSolutionCadical implements IHasSolution {
-    public IComputation<Boolean> hasSolution(IComputation<IFormula> formula) {
+public class GetSolutionCadical implements IGetSolution {
+    public IComputation<List<Assignment>> getSolution(IComputation<IFormula> formula, int limit) {
+        List<Assignment> solutionList = new ArrayList<>();
         return formula.map(ComputeBooleanClauseList::new)
-            .map(ComputeHasSolutionCadiCal::new);
+            .map(ComputeGetSolutionCadiCal::new)
+            .set(ComputeGetSolutionCadiCal.LIMIT, limit)
+            .map(GetSolutionCadical.class, "assignment-conversion", list -> {
+                    for (BooleanAssignment assignment : list) {
+                        solutionList.add(list.getVariableMap().toAssignment(assignment).get());
+                    }
+                    return Result.of(solutionList);
+                }
+            );
     }
 
     public String getName() {

@@ -19,9 +19,10 @@
  * See <https://github.com/FeatureIDE/FeatJAR-formula-analysis-kissat> for further information.
  */
 
-package de.featjar.analysis.kissat.computation;
+package de.featjar.analysis.kissat.cli;
 
 import de.featjar.analysis.IHasSolution;
+import de.featjar.analysis.kissat.computation.ComputeHasSolutionKissat;
 import de.featjar.base.computation.IComputation;
 import de.featjar.formula.assignment.conversion.ComputeBooleanClauseList;
 import de.featjar.formula.structure.IFormula;

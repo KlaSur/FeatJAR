@@ -120,7 +120,7 @@ public class ComputeRedundantClausesIncrementally extends AJavaSMTAnalysis<List<
                         solver.setFormula(newFormula);
                         // false: add clause to return list and set the originalFormula as the new formula
                     } else {
-                        // set formula to originalList
+                        // set formula to originalListgit stat
                         clausesInFormula.remove(clausesInFormula.size() - 1);
                         redundantClauses.add(clause);
                         BooleanFormula newFormula = translator.createAnd(clausesInFormula);
