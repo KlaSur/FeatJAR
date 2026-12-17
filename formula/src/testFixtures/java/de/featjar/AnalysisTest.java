@@ -34,6 +34,7 @@ import de.featjar.formula.assignment.AssignmentList;
 import de.featjar.formula.assignment.BooleanAssignmentList;
 import de.featjar.formula.assignment.BooleanSolution;
 import de.featjar.formula.assignment.ValueAssignment;
+import de.featjar.formula.assignment.ValueAssignmentList;
 import de.featjar.formula.computation.ComputeCNFFormula;
 import de.featjar.formula.computation.ComputeNNFFormula;
 import de.featjar.formula.structure.IFormula;
@@ -68,7 +69,7 @@ public class AnalysisTest extends Common {
 
     public static <T> void testSolution(
             Function<IComputation<IFormula>, IComputation<T>> mapper,
-            Function<IComputation<T>, IComputation<BooleanSolution>> analysis) {
+            Function<IComputation<T>, IComputation<BooleanAssignmentList>> analysis) {
         computeAndTestSolution("GPL/model.xml", mapper, analysis);
     }
 
@@ -130,7 +131,7 @@ public class AnalysisTest extends Common {
     private static <T> void computeAndTestSolution(
             String modelPath,
             Function<IComputation<IFormula>, IComputation<T>> mapper,
-            Function<IComputation<T>, IComputation<BooleanSolution>> analysis) {
+            Function<IComputation<T>, IComputation<BooleanAssignmentList>> analysis) {
         IFormula formula = loadFormula(modelPath);
         T cnf = Computations.of(formula)
                 .map(ComputeNNFFormula::new)
@@ -138,13 +139,13 @@ public class AnalysisTest extends Common {
                 .map(mapper)
                 .compute();
         VariableMap variableMap = new VariableMap(formula);
-        Result<? extends ValueAssignment> resultOfcomputedSolution =
+        Result<? extends ValueAssignmentList> resultOfcomputedSolution =
                 Computations.of(cnf).map(analysis).computeResult().map(VariableMap::toValue);
         assertTrue(resultOfcomputedSolution.isPresent(), resultOfcomputedSolution::printProblems);
 
         assertEquals(
                 Boolean.TRUE,
-                formula.evaluate(resultOfcomputedSolution.get(), variableMap).orElseThrow());
+                formula.evaluate(resultOfcomputedSolution.get().getAll().get(0), variableMap).orElseThrow());
     }
 
     private static <T> void computeAndCompareCore(

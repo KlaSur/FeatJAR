@@ -35,6 +35,6 @@ public class CadiCalAnalysesTest extends AnalysisTest {
 
     @Test
     void computedSolutionIsSatisfying() {
-        testSolution(ComputeBooleanClauseList::new, ComputeGetSolutionCadiCal::new);
+        testSolution(ComputeBooleanClauseList::new, c -> new ComputeGetSolutionCadiCal(c).set(ComputeGetSolutionCadiCal.LIMIT, 1));
     }
 }

@@ -27,6 +27,7 @@ import de.featjar.analysis.cadical.computation.ComputeGetSolutionCadiCal;
 import de.featjar.base.FeatJAR;
 import de.featjar.base.computation.Computations;
 import de.featjar.base.data.Result;
+import de.featjar.formula.assignment.BooleanAssignmentList;
 import de.featjar.formula.assignment.BooleanSolution;
 import de.featjar.formula.assignment.conversion.ComputeBooleanClauseList;
 import de.featjar.formula.computation.ComputeCNFFormula;
@@ -77,11 +78,12 @@ public class CadiCalSolverTest extends Common {
 
     private void checkSolution(final IFormula formula, int count) {
         IFormula cnf = formula.toCNF().orElseThrow();
-        final Result<BooleanSolution> result = Computations.of(formula)
+        final Result<BooleanAssignmentList> result = Computations.of(formula)
                 .map(ComputeNNFFormula::new)
                 .map(ComputeCNFFormula::new)
                 .map(ComputeBooleanClauseList::new)
                 .map(ComputeGetSolutionCadiCal::new)
+                .set(ComputeGetSolutionCadiCal.LIMIT, 1)
                 .computeResult();
         assertTrue(result.isPresent(), result::printProblems);
         // TODO implement compare
