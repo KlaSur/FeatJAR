@@ -25,6 +25,9 @@ import de.featjar.base.computation.IComputation;
 import de.featjar.formula.assignment.Assignment;
 import de.featjar.formula.structure.IFormula;
 
+/**
+ * Base class for the extension for the {@link CoreCommand}.
+ */
 public interface ICore extends IAnalysis {
     /**
      * Retrieves core features.

@@ -24,6 +24,10 @@ import java.util.Optional;
 
 import de.featjar.base.extension.AExtensionPoint;
 
+/**
+ * Base class for the extension point for the analysis-specific commands: 
+ * {@link HasSolution}, {@link GetSolution}, and {@link Core}.
+ */
 public abstract class AAnalysis<T extends IAnalysis> extends AExtensionPoint<T> {
     public Optional<T> getSolverByName(String name) {
         return name == null

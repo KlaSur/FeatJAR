@@ -23,6 +23,9 @@ package de.featjar.analysis;
 
 import de.featjar.base.FeatJAR;
 
+/** 
+ * Extension point for the analysis-specific {@link GetSolutionCommand}.
+ */
 public class GetSolution extends AAnalysis<IGetSolution> {
     public static GetSolution getInstance() {
         return FeatJAR.extensionPoint(GetSolution.class);

@@ -26,6 +26,9 @@ import de.featjar.analysis.sharpsat.computation.ComputeHasSolutionSharpSAT;
 import de.featjar.base.computation.IComputation;
 import de.featjar.formula.structure.IFormula;
 
+/** 
+ * Extension for the {@link de.featjar.analysis.HasSolutionCommand} using the SharpSAT solver.
+*/
 public class HasSolutionSharpSAT implements IHasSolution {
     public IComputation<Boolean> hasSolution(IComputation<IFormula> formula) {
         return formula.map(ComputeHasSolutionSharpSAT::new);

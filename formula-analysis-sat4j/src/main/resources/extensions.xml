@@ -13,12 +13,12 @@
 		<extension id="de.featjar.analysis.sat4j.cli.YASACommand" />
 	</point>
 	<point id="de.featjar.analysis.HasSolution">
-		<extension id="de.featjar.analysis.sat4j.computation.HasSolutionSAT4J" />
+		<extension id="de.featjar.analysis.sat4j.cli.HasSolutionSAT4J" />
 	</point>
 	<point id="de.featjar.analysis.GetSolution">
-		<extension id="de.featjar.analysis.sat4j.computation.GetSolutionSAT4J" />
+		<extension id="de.featjar.analysis.sat4j.cli.GetSolutionSAT4J" />
 	</point>
 	<point id="de.featjar.analysis.Core">
-		<extension id="de.featjar.analysis.sat4j.computation.CoreSAT4J" />
+		<extension id="de.featjar.analysis.sat4j.cli.CoreSAT4J" />
 	</point>
 </extensions>

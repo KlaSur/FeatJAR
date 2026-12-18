@@ -33,6 +33,10 @@ import de.featjar.formula.computation.ComputeCNFFormula;
 import de.featjar.formula.computation.ComputeNNFFormula;
 import de.featjar.formula.structure.IFormula;
 
+/**
+ * Finds core features.
+ * (supported by Cadical, Kissat, JavaSMT and SAT4J by implementing {@link ICore})
+ */
 public class CoreCommand extends ASolverCommand<Assignment> {
     /**
      * Option for specifying the solver.

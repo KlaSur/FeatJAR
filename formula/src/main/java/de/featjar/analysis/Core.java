@@ -23,6 +23,9 @@ package de.featjar.analysis;
 
 import de.featjar.base.FeatJAR;
 
+/**
+ * Extension point for the analysis-specific {@link CoreCommand}.
+ */
 public class Core extends AAnalysis<ICore> {
     public static Core getInstance() {
         return FeatJAR.extensionPoint(Core.class);

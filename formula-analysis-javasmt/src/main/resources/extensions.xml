@@ -12,12 +12,12 @@
 		<extension id="de.featjar.analysis.javasmt.bin.JavaSMTBinary" />
 	</point>
 	<point id="de.featjar.analysis.HasSolution">
-		<extension id="de.featjar.analysis.javasmt.computation.HasSolutionJavaSMT" />
+		<extension id="de.featjar.analysis.javasmt.cli.HasSolutionJavaSMT" />
 	</point>
 	<point id="de.featjar.analysis.GetSolution">
-		<extension id="de.featjar.analysis.javasmt.computation.GetSolutionJavaSMT" />
+		<extension id="de.featjar.analysis.javasmt.cli.GetSolutionJavaSMT" />
 	</point>
 	<point id="de.featjar.analysis.Core">
-		<extension id="de.featjar.analysis.javasmt.computation.CoreJavaSMT" />
+		<extension id="de.featjar.analysis.javasmt.cli.CoreJavaSMT" />
 	</point>
 </extensions>

@@ -35,6 +35,10 @@ import de.featjar.formula.computation.ComputeNNFFormula;
 import de.featjar.formula.structure.IFormula;
 import de.featjar.base.data.Result;
 
+/**
+ * Retrieves a solution of the formula.
+ * (supported by Cadical, Kissat, JavaSMT and SAT4J by implementing {@link IGetSolution})
+ */
 public class GetSolutionCommand extends ASolverCommand<List<Assignment>> {
     /**
      * Option for specifying the solver.

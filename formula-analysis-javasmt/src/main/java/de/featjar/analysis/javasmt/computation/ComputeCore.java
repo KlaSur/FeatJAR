@@ -27,6 +27,7 @@ import de.featjar.base.computation.ComputeConstant;
 import de.featjar.base.computation.Dependency;
 import de.featjar.base.computation.IComputation;
 import de.featjar.base.computation.Progress;
+import de.featjar.base.data.IntegerList;
 import de.featjar.base.data.Result;
 import de.featjar.formula.assignment.Assignment;
 import de.featjar.formula.assignment.ValueAssignment;
@@ -66,20 +67,31 @@ public class ComputeCore extends AJavaSMTAnalysis<ValueAssignment> {
 
         JavaSMTFormula formula = FORMULA.get(dependencyList);
         List<String> variablesOfInterest = VARIABLES_OF_INTEREST.get(dependencyList);
+        //List<String> variableNames = formula.getVariableMap().getVariableNames(variablesOfInterest);
+        // System.out.println(formula.getVariableMap());
+        // System.out.println(variableNames);
+
         List<VariableReference> variablesToJavaSMT =
                 solver.getSolverFormula().getTranslator().getMappings(variablesOfInterest);
+        System.out.println(variablesToJavaSMT);
 
         Map<Variable, Object> variabelsToMinimalRanges = new HashMap<Variable, Object>();
         Map<Variable, Object> variabelsToMaximalRanges = new HashMap<Variable, Object>();
         for (VariableReference variableToJavaSMT : variablesToJavaSMT) {
             Formula javaSMTVariable = variableToJavaSMT.getJavaSmtVariable();
+            System.out.println(javaSMTVariable);
 
             Object minimalRange = solver.minimize(javaSMTVariable);
             Object maximalRange = solver.maximize(javaSMTVariable);
+            System.out.println(minimalRange);
+            System.out.println(maximalRange);
 
             variabelsToMinimalRanges.put(variableToJavaSMT.getVariable(), minimalRange);
             variabelsToMaximalRanges.put(variableToJavaSMT.getVariable(), maximalRange);
         }
+
+        System.out.println(variabelsToMinimalRanges);
+        System.out.println(variabelsToMaximalRanges);
 
         LinkedHashMap<String, Object> coreVariableRanges = new LinkedHashMap<String, Object>();
         for (Map.Entry<Variable, Object> variableToMinimalRange : variabelsToMinimalRanges.entrySet()) {

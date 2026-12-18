@@ -28,6 +28,9 @@ import de.featjar.formula.assignment.Assignment;
 import de.featjar.formula.assignment.conversion.ComputeBooleanClauseList;
 import de.featjar.formula.structure.IFormula;
 
+/** 
+ * Extension for the {@link de.featjar.analysis.CoreCommand} using the Kissat solver.
+*/
 public class CoreKissat implements ICore {
     public IComputation<Assignment> core(IComputation<IFormula> formula) {
         return formula.map(ComputeBooleanClauseList::new)

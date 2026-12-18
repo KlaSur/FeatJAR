@@ -22,9 +22,11 @@
 package de.featjar.analysis;
 
 import de.featjar.base.computation.IComputation;
-import de.featjar.formula.assignment.Assignment;
 import de.featjar.formula.structure.IFormula;
 
+/**
+ * Base class for the extension for the {@link HasSolutionCommand}.
+ */
 public interface IHasSolution extends IAnalysis {
     /**
      * Retrieves whether the formula has a solution.

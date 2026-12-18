@@ -33,6 +33,9 @@ import de.featjar.formula.assignment.BooleanAssignment;
 import de.featjar.formula.assignment.conversion.ComputeBooleanClauseList;
 import de.featjar.formula.structure.IFormula;
 
+/** 
+ * Extension for the {@link de.featjar.analysis.GetSolutionCommand} using the SAT4J solver.
+*/
 public class GetSolutionSAT4J implements IGetSolution {
     public IComputation<List<Assignment>> getSolution(IComputation<IFormula> formula, int limit) {
         return formula.map(ComputeBooleanClauseList::new)

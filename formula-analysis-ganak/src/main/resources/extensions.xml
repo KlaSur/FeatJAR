@@ -8,6 +8,6 @@
 		<extension id="de.featjar.analysis.ganak.bin.GanakBinary" />
 	</point>
 	<point id="de.featjar.analysis.HasSolution">
-		<extension id="de.featjar.analysis.ganak.computation.HasSolutionGanak" />
+		<extension id="de.featjar.analysis.ganak.cli.HasSolutionGanak" />
 	</point>
 </extensions>

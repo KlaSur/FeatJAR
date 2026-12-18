@@ -26,6 +26,9 @@ import de.featjar.base.computation.IComputation;
 import de.featjar.formula.assignment.conversion.ComputeBooleanClauseList;
 import de.featjar.formula.structure.IFormula;
 
+/** 
+ * Extension for the {@link de.featjar.analysis.HasSolutionCommand} using the Ganak solver.
+*/
 public class HasSolutionGanak implements IHasSolution {
     public IComputation<Boolean> hasSolution(IComputation<IFormula> formula) {
         return formula.map(ComputeBooleanClauseList::new)

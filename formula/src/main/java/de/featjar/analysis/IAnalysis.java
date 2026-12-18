@@ -22,6 +22,10 @@ package de.featjar.analysis;
 
 import de.featjar.base.extension.IExtension;
 
+/**
+ * Base class for the extensions for the analysis-specific commands:
+ * {@link IHasSolution}, {@link IGetSolution} and {@link ICore}
+ */
 public interface IAnalysis extends IExtension {
       /**
      * Gets the name of the solver.

@@ -34,6 +34,9 @@ import de.featjar.formula.assignment.Assignment;
 import de.featjar.formula.assignment.ValueAssignment;
 import de.featjar.formula.structure.IFormula;
 
+/** 
+ * Extension for the {@link de.featjar.analysis.GetSolutionCommand} using the JavaSMT solver.
+*/
 public class GetSolutionJavaSMT implements IGetSolution {
      public IComputation<List<Assignment>> getSolution(IComputation<IFormula> formula, int limit) {
         List<Assignment> solutionList = new ArrayList<>();

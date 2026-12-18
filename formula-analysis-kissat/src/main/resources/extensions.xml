@@ -7,12 +7,12 @@
 		<extension id="de.featjar.analysis.kissat.bin.KissatBinary" />
 	</point>
 	<point id="de.featjar.analysis.HasSolution">
-		<extension id="de.featjar.analysis.kissat.computation.HasSolutionKissat" />
+		<extension id="de.featjar.analysis.kissat.cli.HasSolutionKissat" />
 	</point>
 	<point id="de.featjar.analysis.GetSolution">
-		<extension id="de.featjar.analysis.kissat.computation.GetSolutionKissat" />
+		<extension id="de.featjar.analysis.kissat.cli.GetSolutionKissat" />
 	</point>
 	<point id="de.featjar.analysis.Core">
-		<extension id="de.featjar.analysis.kissat.computation.CoreKissat" />
+		<extension id="de.featjar.analysis.kissat.cli.CoreKissat" />
 	</point>
 </extensions>

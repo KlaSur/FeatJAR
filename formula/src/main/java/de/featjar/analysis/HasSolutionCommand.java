@@ -27,13 +27,16 @@ import de.featjar.base.cli.Option;
 import de.featjar.base.cli.OptionParser;
 import de.featjar.base.cli.Options;
 import de.featjar.base.computation.IComputation;
-import de.featjar.formula.assignment.Assignment;
 import de.featjar.formula.computation.ComputeCNFFormula;
 import de.featjar.formula.computation.ComputeNNFFormula;
 import de.featjar.formula.structure.IFormula;
 import de.featjar.base.data.Result;
 
 
+/**
+ * Checks whether the formula has a solution.
+ * (supported by Cadical, Kissat, JavaSMT, SAT4J, Ganak and SharpSAT by implementing {@link IHasSolution})
+ */
 public class HasSolutionCommand extends ASolverCommand<Boolean> {
     /**
      * Option for specifying the solver.

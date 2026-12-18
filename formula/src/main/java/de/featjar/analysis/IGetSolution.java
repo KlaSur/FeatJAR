@@ -27,6 +27,9 @@ import de.featjar.base.computation.IComputation;
 import de.featjar.formula.assignment.Assignment;
 import de.featjar.formula.structure.IFormula;
 
+/**
+ * Base class for the extension for the {@link GetSolutionCommand}.
+ */
 public interface IGetSolution extends IAnalysis {
     /**
      * Retrieves a solution.

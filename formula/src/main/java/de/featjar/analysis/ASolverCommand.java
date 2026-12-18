@@ -35,6 +35,10 @@ import de.featjar.formula.io.FormulaFormats;
 import de.featjar.formula.io.dimacs.BooleanAssignmentListDimacsFormat;
 import de.featjar.formula.structure.IFormula;
 
+/**
+ *  Base class for the analysis-specific commands: 
+ *  {@link HasSolutionCommand}, {@link GetSolutionCommand}, and {@link CoreCommand}
+ */
 public abstract class ASolverCommand<T> extends AAnalysisCommand<T> {
      /**
      * Option for setting the seed for the pseudo random generator.
