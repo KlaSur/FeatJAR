@@ -380,6 +380,9 @@ public class FormulaToJavaSMT {
         } else if (variable.getType() == String.class) {
             return (StringFormula) formula.orElseGet(
                     () -> newVariable(variable, currentStringFormulaManager::makeVariable).javaSmtVariable);
+        } else if (variable.getType() == Integer.class) {
+            return (NumeralFormula) formula.orElseGet(
+                () -> newVariable(variable, currentIntegerFormulaManager::makeVariable).javaSmtVariable);
         } else {
             throw new UnsupportedOperationException("Unknown variable type: " + variable.getType());
         }

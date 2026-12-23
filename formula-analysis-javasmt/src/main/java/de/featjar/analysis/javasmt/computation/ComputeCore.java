@@ -27,15 +27,18 @@ import de.featjar.base.computation.ComputeConstant;
 import de.featjar.base.computation.Dependency;
 import de.featjar.base.computation.IComputation;
 import de.featjar.base.computation.Progress;
-import de.featjar.base.data.IntegerList;
 import de.featjar.base.data.Result;
 import de.featjar.formula.assignment.Assignment;
 import de.featjar.formula.assignment.ValueAssignment;
 import de.featjar.formula.structure.term.value.Variable;
+
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
+
 import org.sosy_lab.java_smt.SolverContextFactory.Solvers;
 import org.sosy_lab.java_smt.api.Formula;
 
@@ -63,36 +66,39 @@ public class ComputeCore extends AJavaSMTAnalysis<ValueAssignment> {
         if (solverResult.isEmpty()) {
             return solverResult.nullify();
         }
-        JavaSMTSolver solver = solverResult.get();
 
+        JavaSMTSolver solver = solverResult.get();
         JavaSMTFormula formula = FORMULA.get(dependencyList);
         List<String> variablesOfInterest = VARIABLES_OF_INTEREST.get(dependencyList);
-        //List<String> variableNames = formula.getVariableMap().getVariableNames(variablesOfInterest);
-        // System.out.println(formula.getVariableMap());
-        // System.out.println(variableNames);
 
-        List<VariableReference> variablesToJavaSMT =
+        // if VARIABLES_OF_INTEREST is not defined, find core features by looking at all variables in the formula
+        List<VariableReference> variablesToJavaSMT = new ArrayList<>();
+        if (!variablesOfInterest.isEmpty()) {
+            variablesToJavaSMT =
                 solver.getSolverFormula().getTranslator().getMappings(variablesOfInterest);
-        System.out.println(variablesToJavaSMT);
+        } else {
+            variablesToJavaSMT =
+                solver.getSolverFormula().getTranslator().getMappings(formula.getVariableMap().getVariableNames());
+        }
 
+        // only keep non-boolean variables since Z3 cannot optimize boolean variables
+        variablesToJavaSMT = variablesToJavaSMT.stream().filter(variableReference -> !(variableReference.getVariable()
+            .getType() == Boolean.class)).collect(Collectors.toList());
+
+        // find minimal and maximal values for every requested variable
         Map<Variable, Object> variabelsToMinimalRanges = new HashMap<Variable, Object>();
         Map<Variable, Object> variabelsToMaximalRanges = new HashMap<Variable, Object>();
         for (VariableReference variableToJavaSMT : variablesToJavaSMT) {
             Formula javaSMTVariable = variableToJavaSMT.getJavaSmtVariable();
-            System.out.println(javaSMTVariable);
 
             Object minimalRange = solver.minimize(javaSMTVariable);
             Object maximalRange = solver.maximize(javaSMTVariable);
-            System.out.println(minimalRange);
-            System.out.println(maximalRange);
 
             variabelsToMinimalRanges.put(variableToJavaSMT.getVariable(), minimalRange);
             variabelsToMaximalRanges.put(variableToJavaSMT.getVariable(), maximalRange);
         }
 
-        System.out.println(variabelsToMinimalRanges);
-        System.out.println(variabelsToMaximalRanges);
-
+        // check for variables which have the same minimal and maximal value
         LinkedHashMap<String, Object> coreVariableRanges = new LinkedHashMap<String, Object>();
         for (Map.Entry<Variable, Object> variableToMinimalRange : variabelsToMinimalRanges.entrySet()) {
             Variable variable = variableToMinimalRange.getKey();
