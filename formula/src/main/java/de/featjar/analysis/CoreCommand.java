@@ -51,8 +51,8 @@ public class CoreCommand extends ASolverCommand<Assignment> {
 
     public IComputation<Assignment> newAnalysis(
             OptionParser optionParser, IComputation<IFormula> formula) {
-        IComputation<IFormula> assignmentList = formula.map(ComputeNNFFormula::new)
-                .map(ComputeCNFFormula::new);
+        IComputation<IFormula> assignmentList = formula;
+        // .map(ComputeNNFFormula::new).map(ComputeCNFFormula::new);
         return optionParser.get(SOLVER_TYPE).core(assignmentList);
     }
 
