@@ -102,11 +102,13 @@ public class KissatSolver implements ISolver {
 
     private BooleanAssignment parseSolution(List<String> lines) {
         if (lines.isEmpty()) {
+            System.out.println("hello");
             throw new RuntimeException("Not output from solver");
         }
         String satResult = lines.get(0);
         switch (satResult) {
             case "s SATISFIABLE":
+                System.out.println("here");
                 if (lines.size() < 2) {
                     throw new RuntimeException("Solver did not provide solution");
                 }
@@ -116,11 +118,12 @@ public class KissatSolver implements ISolver {
                         .flatMapToInt(s -> Arrays.stream(s).skip(1).mapToInt(Integer::parseInt))
                         .filter(v -> v != 0)
                         .toArray());
-                return solution;
+                return solution.toAssignment();
             case "c UNKNOWN":
                 isTimeoutOccurred = true;
                 return null;
             case "s UNSATISFIABLE":
+                System.out.println("UNSATISFIABLE");
                 return null;
             default:
                 throw new RuntimeException(String.format("Could not parse: %s", String.join("\n", lines)));
