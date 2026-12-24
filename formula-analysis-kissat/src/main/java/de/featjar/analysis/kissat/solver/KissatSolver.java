@@ -102,13 +102,11 @@ public class KissatSolver implements ISolver {
 
     private BooleanAssignment parseSolution(List<String> lines) {
         if (lines.isEmpty()) {
-            System.out.println("hello");
             throw new RuntimeException("Not output from solver");
         }
         String satResult = lines.get(0);
         switch (satResult) {
             case "s SATISFIABLE":
-                System.out.println("here");
                 if (lines.size() < 2) {
                     throw new RuntimeException("Solver did not provide solution");
                 }
